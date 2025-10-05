@@ -128,9 +128,7 @@ import org.slf4j.LoggerFactory;
 import static java.lang.Integer.parseInt;
 import static java.util.Arrays.asList;
 import static java.util.Collections.addAll;
-import static java.util.Collections.emptyList;
 import static java.util.Collections.singletonList;
-import static java.util.Collections.singletonMap;
 import static org.apache.maven.plugin.surefire.AbstractSurefireMojo.PluginFailureReason.COULD_NOT_RUN_DEFAULT_TESTS;
 import static org.apache.maven.plugin.surefire.AbstractSurefireMojo.PluginFailureReason.COULD_NOT_RUN_SPECIFIED_TESTS;
 import static org.apache.maven.plugin.surefire.AbstractSurefireMojo.PluginFailureReason.NONE;
@@ -164,8 +162,8 @@ import static org.apache.maven.surefire.shared.utils.cli.ShutdownHookUtils.remov
  * @author Stephen Connolly
  */
 public abstract class AbstractSurefireMojo extends AbstractMojo implements SurefireExecutionParameters {
-    private static final Map<String, String> JAVA_9_MATCHER_OLD_NOTATION = singletonMap("version", "[1.9,)");
-    private static final Map<String, String> JAVA_9_MATCHER = singletonMap("version", "[9,)");
+    private static final Map<String, String> JAVA_9_MATCHER_OLD_NOTATION = Map.of("version", "[1.9,)");
+    private static final Map<String, String> JAVA_9_MATCHER = Map.of("version", "[9,)");
     private static final Platform PLATFORM = new Platform();
 
     private final ClasspathCache classpathCache = new ClasspathCache();
@@ -2960,12 +2958,6 @@ public abstract class AbstractSurefireMojo extends AbstractMojo implements Suref
             convertTestNGParameters();
         }
 
-        @Nonnull
-        @Override
-        public List<String[]> getJpmsArguments(@Nonnull ProviderRequirements forkRequirements) {
-            return emptyList();
-        }
-
         @Override
         @Nonnull
         public Set<Artifact> getProviderClasspath() throws MojoExecutionException {
@@ -2986,15 +2978,6 @@ public abstract class AbstractSurefireMojo extends AbstractMojo implements Suref
         @Override
         public boolean isApplicable() {
             return true;
-        }
-
-        @Override
-        public void addProviderProperties() {}
-
-        @Nonnull
-        @Override
-        public List<String[]> getJpmsArguments(@Nonnull ProviderRequirements forkRequirements) {
-            return emptyList();
         }
 
         @Override
@@ -3027,15 +3010,6 @@ public abstract class AbstractSurefireMojo extends AbstractMojo implements Suref
         @Override
         public boolean isApplicable() {
             return junitDepArtifact != null || isAnyJunit4(junitArtifact);
-        }
-
-        @Override
-        public void addProviderProperties() {}
-
-        @Nonnull
-        @Override
-        public List<String[]> getJpmsArguments(@Nonnull ProviderRequirements forkRequirements) {
-            return emptyList();
         }
 
         @Override
@@ -3283,12 +3257,6 @@ public abstract class AbstractSurefireMojo extends AbstractMojo implements Suref
             convertJunitEngineParameters();
         }
 
-        @Nonnull
-        @Override
-        public List<String[]> getJpmsArguments(@Nonnull ProviderRequirements forkRequirements) {
-            return emptyList();
-        }
-
         @Override
         @Nonnull
         public Set<Artifact> getProviderClasspath() throws MojoExecutionException {
@@ -3329,12 +3297,6 @@ public abstract class AbstractSurefireMojo extends AbstractMojo implements Suref
             // Ok this is a bit lazy.
             convertJunitCoreParameters();
             convertTestNGParameters();
-        }
-
-        @Nonnull
-        @Override
-        public List<String[]> getJpmsArguments(@Nonnull ProviderRequirements forkRequirements) {
-            return emptyList();
         }
 
         @Override

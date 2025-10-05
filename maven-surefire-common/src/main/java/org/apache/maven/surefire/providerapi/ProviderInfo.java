@@ -38,8 +38,10 @@ public interface ProviderInfo {
     @Nonnull
     Set<Artifact> getProviderClasspath() throws MojoExecutionException;
 
-    void addProviderProperties() throws MojoExecutionException;
+    default void addProviderProperties() throws MojoExecutionException {}
 
     @Nonnull
-    List<String[]> getJpmsArguments(@Nonnull ProviderRequirements forkRequirements);
+    default List<String[]> getJpmsArguments(@Nonnull ProviderRequirements forkRequirements) {
+        return List.of();
+    }
 }

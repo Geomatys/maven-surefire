@@ -18,6 +18,7 @@
  */
 package org.apache.maven.plugin.surefire.util;
 
+import java.io.File;
 import javax.annotation.Nonnull;
 
 import org.apache.maven.surefire.shared.lang3.StringUtils;
@@ -28,15 +29,9 @@ final class ScannerUtil {
         throw new IllegalStateException("not instantiable constructor");
     }
 
-    @Deprecated
-    private static final String FS = System.getProperty("file.separator");
-
-    @Deprecated
-    private static final boolean IS_NON_UNIX_FS = (!FS.equals("/"));
-
     @Nonnull
     public static String convertJarFileResourceToJavaClassName(@Nonnull String test) {
-        return StringUtils.removeEnd(test, ".class").replace("/", ".");
+        return StringUtils.removeEnd(test, ".class").replace('/', '.');
     }
 
     public static boolean isJavaClassFile(String file) {
@@ -46,6 +41,6 @@ final class ScannerUtil {
     @Deprecated
     @Nonnull
     public static String convertSlashToSystemFileSeparator(@Nonnull String path) {
-        return (IS_NON_UNIX_FS ? path.replace("/", FS) : path);
+        return path.replace('/', File.separatorChar);
     }
 }
